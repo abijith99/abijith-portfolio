@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abijith S | Graphic Designer Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>Abijith S</h1>
+    <nav>
+      <button onclick="toggleTheme()">🌓</button>
+      <a href="#contact" class="btn-primary">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <h2 class="reveal">Designing Visual Impact</h2>
+    <p class="reveal">I craft brand identities, digital experiences, and engaging visuals that connect people and products.</p>
+    <div class="hero-buttons reveal">
+      <a href="ABIJITH_Resume.pdf" download class="btn">📄 Resume</a>
+      <a href="#projects" class="btn-primary">See Work</a>
+    </div>
+    <div class="hero-links reveal">
+      <a href="https://www.linkedin.com/in/abijiths1" target="_blank" class="btn">LinkedIn</a>
+      <a href="https://dribbble.com/abijiths" target="_blank" class="btn">Dribbble</a>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="experience">
+    <div class="card reveal">
+      <h3>Dotworkplace Solutions</h3>
+      <p>B2B design systems, catalogs, and AI-enhanced workflows (2023 – Present).</p>
+    </div>
+    <div class="card reveal">
+      <h3>Kumarishoppy</h3>
+      <p>Branding, social media posters, and digital engagement campaigns (2022 – 2023).</p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills">
+    <h3>Core Skills</h3>
+    <div class="skills-grid">
+      <div class="skill reveal">Graphic Design</div>
+      <div class="skill reveal">UI/UX Design</div>
+      <div class="skill reveal">Social Media Marketing</div>
+      <div class="skill reveal">SEO</div>
+      <div class="skill reveal">AI Tools</div>
+      <div class="skill reveal">Photography</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="projects">
+    <h3>Selected Projects</h3>
+    <div class="projects-grid">
+      <div class="project reveal">
+        <img src="https://images.unsplash.com/photo-1558655146-364adaf1fcc9?auto=format&fit=crop&w=1200&q=60" alt="Dotworkplace">
+        <h4>Dotworkplace — B2B Design Kit</h4>
+        <p>Catalogs and campaigns for corporate communication.</p>
+      </div>
+      <div class="project reveal">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=60" alt="Kumarishoppy">
+        <h4>Kumarishoppy — Branding</h4>
+        <p>Brand identity and posters for e-commerce growth.</p>
+      </div>
+      <div class="project reveal">
+        <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=1200&q=60" alt="UI/UX">
+        <h4>UI/UX — Google UX Certification</h4>
+        <p>Interactive app and web prototypes built in Figma.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h3>Let’s Connect</h3>
+    <p>Reach out for collaborations, design projects, or opportunities at Infosys.</p>
+    <form action="mailto:abijith.s@yahoo.com?subject=Design%20Inquiry" method="GET">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <textarea name="message" placeholder="Project details" rows="5"></textarea>
+      <button type="submit" class="btn-primary">✉️ Send</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 Abijith S • Portfolio for Infosys Application
+  </footer>
+
+  <script>
+    // Dark mode toggle
+    function toggleTheme(){ document.body.classList.toggle('dark'); }
+
+    // Cursor effect
+    const dot = document.querySelector('.cursor-dot');
+    const outline = document.querySelector('.cursor-outline');
+    document.addEventListener('mousemove', e => {
+      dot.style.left = e.pageX + 'px';
+      dot.style.top = e.pageY + 'px';
+      outline.style.left = e.pageX + 'px';
+      outline.style.top = e.pageY + 'px';
+    });
+
+    // Scroll reveal
+    function reveal(){
+      document.querySelectorAll('.reveal').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 50){ el.classList.add('active'); }
+      });
+    }
+    window.addEventListener('scroll', reveal);
+    reveal();
+  </script>
+</body>
+</html>
